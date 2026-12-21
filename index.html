@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>50 câu trắc nghiệm Lịch sử 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#edf0f6; --card:#ffffff; --card2:#f4f6fb; --ink:#182238; --muted:#5b657d;
+  --line:#d8deeb; --navy:#15264d; --navy2:#1e3768; --gold:#d99a26; --gold-soft:#fbf0d8;
+  --accent:#2456c8; --accent-soft:#e4ebfd;
+  --ok:#12805a; --ok-soft:#dff3ea; --ok-line:#5cb894;
+  --bad:#c23131; --bad-soft:#fbe4e4; --bad-line:#e08a8a;
+  --shadow:0 10px 30px rgba(21,38,77,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1422; --card:#182034; --card2:#1d2740; --ink:#e8ecf7; --muted:#a5aec4;
+    --line:#2c3854; --navy:#101b36; --navy2:#1a2c58; --gold:#e6b34d; --gold-soft:#332a14;
+    --accent:#7ea3f5; --accent-soft:#22335f;
+    --ok:#4cc79a; --ok-soft:#123227; --ok-line:#2c7a5c;
+    --bad:#f08a8a; --bad-soft:#3a1a1a; --bad-line:#8a4040;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font:inherit; cursor:pointer; min-height:44px}
+button:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+
+/* ---------- header ---------- */
+header{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 78%);
+  color:#f2f4fb; position:relative; overflow:hidden;
+}
+header .route{position:absolute; inset:auto -20px -6px auto; width:min(520px,72vw); opacity:.5; pointer-events:none}
+.wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+.head-in{position:relative; padding-top:30px; padding-bottom:34px}
+.kicker{font-size:.82rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 8px}
+h1{font-family:"Playfair Display",serif; font-size:clamp(1.9rem,5.2vw,2.9rem); line-height:1.12; margin:0 0 10px; font-weight:800}
+.head-in p.sub{margin:0; max-width:640px; color:#c6cfe6; font-size:1rem}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+.chip{border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.08); color:#e7ecf9;
+  border-radius:999px; padding:6px 14px; font-size:.86rem; font-weight:600}
+.chip b{color:var(--gold)}
+
+/* ---------- layout ---------- */
+main .grid{display:grid; grid-template-columns:300px 1fr; gap:20px; align-items:start; padding:22px 0 56px}
+aside{position:sticky; top:16px; display:flex; flex-direction:column; gap:14px}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:18px}
+.panel h2{font-size:.86rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; font-weight:700}
+.score-row{display:flex; gap:10px}
+.score{flex:1; border-radius:12px; padding:10px 12px; text-align:center; background:var(--card2)}
+.score .n{font-size:1.5rem; font-weight:800; line-height:1.1}
+.score .t{font-size:.78rem; font-weight:600; color:var(--muted)}
+.score.ok .n{color:var(--ok)} .score.bad .n{color:var(--bad)}
+.bar{height:10px; border-radius:99px; background:var(--card2); border:1px solid var(--line); overflow:hidden; margin:14px 0 6px}
+.bar i{display:block; height:100%; width:0; border-radius:99px;
+  background:linear-gradient(90deg,var(--gold),#e8c063); transition:width .35s ease}
+.bar-label{font-size:.84rem; color:var(--muted); font-weight:600; display:flex; justify-content:space-between}
+.sec-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.sec-list li{display:flex; justify-content:space-between; gap:10px; font-size:.92rem}
+.sec-list .name{font-weight:600}
+.sec-list .cnt{color:var(--muted); font-weight:700; white-space:nowrap}
+.sec-list small{display:block; color:var(--muted); font-weight:400; font-size:.8rem}
+details.qnav summary{cursor:pointer; font-weight:700; font-size:.92rem; min-height:44px; display:flex; align-items:center}
+.qgrid{display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin-top:10px}
+.qgrid button{
+  min-height:40px; padding:0; border-radius:10px; border:1px solid var(--line);
+  background:var(--card2); color:var(--ink); font-weight:700; font-size:.86rem;
+}
+.qgrid button.cur{border-color:var(--gold); box-shadow:0 0 0 2px var(--gold) inset}
+.qgrid button.ok{background:var(--ok-soft); color:var(--ok); border-color:var(--ok-line)}
+.qgrid button.bad{background:var(--bad-soft); color:var(--bad); border-color:var(--bad-line)}
+
+/* ---------- question ---------- */
+.qcard{background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:26px}
+.qtop{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:16px}
+.qnum{background:var(--navy); color:#fff; font-weight:800; border-radius:10px; padding:5px 13px; font-size:.92rem}
+.src{background:var(--gold-soft); color:var(--ink); border:1px solid var(--gold);
+  border-radius:999px; padding:4px 13px; font-size:.82rem; font-weight:700}
+.qcount{margin-left:auto; color:var(--muted); font-size:.86rem; font-weight:600}
+.passage{background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:18px}
+.passage .pt{font-size:.8rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 8px}
+.passage blockquote{margin:0; font-style:italic; font-size:.98rem}
+.passage .cite{margin:10px 0 0; font-size:.82rem; color:var(--muted)}
+.qtext{font-size:1.18rem; font-weight:700; line-height:1.45; margin:0 0 20px}
+.opts{display:flex; flex-direction:column; gap:11px}
+.opt{
+  display:flex; align-items:center; gap:14px; text-align:left; width:100%;
+  background:var(--card); color:var(--ink); border:1.5px solid var(--line);
+  border-radius:14px; padding:13px 16px; font-size:1rem; font-weight:500;
+  transition:border-color .15s, background .15s;
+}
+.opt:hover:not(:disabled){border-color:var(--accent); background:var(--accent-soft)}
+.opt .letter{
+  flex:0 0 36px; height:36px; border-radius:50%; display:grid; place-items:center;
+  background:var(--card2); border:1.5px solid var(--line); font-weight:800; font-size:.92rem;
+}
+.opt .mark{margin-left:auto; font-weight:800; font-size:1.1rem; flex:0 0 auto}
+.opt:disabled{cursor:default; opacity:1}
+.opt.correct{background:var(--ok-soft); border-color:var(--ok-line)}
+.opt.correct .letter{background:var(--ok); border-color:var(--ok); color:#fff}
+.opt.correct .mark{color:var(--ok)}
+.opt.wrong{background:var(--bad-soft); border-color:var(--bad-line)}
+.opt.wrong .letter{background:var(--bad); border-color:var(--bad); color:#fff}
+.opt.wrong .mark{color:var(--bad)}
+.opt.dim{opacity:.55}
+.tf-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.tf-btn{
+  border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:14px;
+  padding:18px 12px; font-size:1.1rem; font-weight:800; display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.tf-btn:hover:not(:disabled){border-color:var(--accent); background:var(--accent-soft)}
+.tf-btn .ic{width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--card2); border:1.5px solid var(--line); font-size:.95rem}
+.tf-btn.correct{background:var(--ok-soft); border-color:var(--ok-line)}
+.tf-btn.correct .ic{background:var(--ok); border-color:var(--ok); color:#fff}
+.tf-btn.wrong{background:var(--bad-soft); border-color:var(--bad-line)}
+.tf-btn.wrong .ic{background:var(--bad); border-color:var(--bad); color:#fff}
+.tf-btn.dim{opacity:.55}
+.feedback{margin-top:18px; border-radius:14px; padding:16px 18px; display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--ok-soft); border:1px solid var(--ok-line)}
+.feedback.bad{background:var(--bad-soft); border:1px solid var(--bad-line)}
+.feedback .fh{font-weight:800; margin:0 0 6px; font-size:1.02rem}
+.feedback.ok .fh{color:var(--ok)} .feedback.bad .fh{color:var(--bad)}
+.feedback p{margin:0; font-size:.96rem}
+.nav{display:flex; gap:10px; margin-top:22px; flex-wrap:wrap}
+.btn{
+  border-radius:12px; padding:11px 20px; font-weight:700; font-size:.96rem;
+  border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.4; cursor:default}
+.btn.primary{background:var(--navy); border-color:var(--navy); color:#fff; margin-left:auto}
+.btn.primary:hover:not(:disabled){background:var(--navy2)}
+.btn.gold{background:var(--gold); border-color:var(--gold); color:#241a04; margin-left:auto}
+.hint{color:var(--muted); font-size:.86rem; margin:14px 2px 0}
+
+/* ---------- result ---------- */
+.result{background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:28px 26px}
+.result .big{display:flex; flex-wrap:wrap; align-items:center; gap:22px}
+.ring{flex:0 0 128px; width:128px; height:128px; border-radius:50%; display:grid; place-items:center;
+  background:conic-gradient(var(--ok) calc(var(--p)*1%), var(--card2) 0)}
+.ring .in{width:102px; height:102px; border-radius:50%; background:var(--card); display:grid; place-items:center; text-align:center}
+.ring .pct{font-size:1.45rem; font-weight:800; line-height:1}
+.ring .of{font-size:.74rem; color:var(--muted); font-weight:700}
+.result h2{font-family:"Playfair Display",serif; font-size:1.7rem; margin:0 0 6px}
+.result .msg{margin:0; color:var(--muted); max-width:480px}
+.result .acts{display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 4px}
+.result .acts .btn{margin-left:0}
+.wrong-list{margin-top:26px; display:flex; flex-direction:column; gap:12px}
+.wrong-list h3{margin:0 0 2px; font-size:1.05rem}
+.witem{border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:var(--card2)}
+.witem .wq{font-weight:700; margin:6px 0 10px}
+.witem p{margin:3px 0; font-size:.94rem}
+.witem .you{color:var(--bad); font-weight:600}
+.witem .ans{color:var(--ok); font-weight:700}
+.witem .ex{color:var(--muted); margin-top:8px}
+.tag{display:inline-block; background:var(--gold-soft); border:1px solid var(--gold); border-radius:999px;
+  padding:2px 11px; font-size:.78rem; font-weight:700}
+.perfect{background:var(--ok-soft); border:1px solid var(--ok-line); border-radius:14px; padding:16px 18px; margin-top:22px; font-weight:600}
+footer{color:var(--muted); font-size:.85rem; padding:0 0 34px}
+
+@media (max-width:860px){
+  main .grid{grid-template-columns:1fr; padding-top:16px}
+  aside{position:static; order:2}
+  .qcard{padding:20px 16px}
+  .qtext{font-size:1.08rem}
+  .head-in{padding-top:24px; padding-bottom:26px}
+  .btn.primary,.btn.gold{margin-left:0; flex:1}
+  .nav .btn{flex:1}
+  .qgrid{grid-template-columns:repeat(6,1fr)}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto} .bar i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="route" viewBox="0 0 520 180" fill="none" aria-hidden="true">
+    <path d="M10 160 C 120 60, 200 170, 300 90 S 460 20, 505 45" stroke="#d99a26" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle cx="10" cy="160" r="5" fill="#d99a26"/>
+    <circle cx="300" cy="90" r="4" fill="#f2f4fb"/>
+    <g transform="translate(505 45)" stroke="#d99a26" stroke-width="2">
+      <circle r="17"/><path d="M0 -17 L4 0 L0 17 L-4 0 Z" fill="#d99a26" stroke="none"/>
+      <path d="M-17 0 L0 -4 L17 0 L0 4 Z" fill="#f2f4fb" stroke="none" opacity=".8"/>
+    </g>
+  </svg>
+  <div class="wrap head-in">
+    <p class="kicker">Lịch sử 7 · Ôn tập cuối kỳ I</p>
+    <h1>50 câu trắc nghiệm bám đề cương</h1>
+    <p class="sub">Mỗi câu trong đề cương được luyện lại dưới nhiều cách hỏi khác nhau, đúng nội dung sách giáo khoa Lịch sử và Địa lí 7 (Kết nối tri thức), phần Lịch sử Bài 1–8. Bấm chọn đáp án để xem ngay đúng hay sai kèm lời giải thích.</p>
+    <div class="chips">
+      <span class="chip"><b>30</b> câu từ 15 câu trắc nghiệm</span>
+      <span class="chip"><b>8</b> ý đúng – sai đọc tư liệu</span>
+      <span class="chip"><b>12</b> câu từ 2 câu tự luận</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <aside>
+      <div class="panel" aria-label="Tiến độ làm bài">
+        <h2 id="roundLabel">Lượt làm bài</h2>
+        <div class="score-row">
+          <div class="score ok"><div class="n" id="nOk">0</div><div class="t">Câu đúng</div></div>
+          <div class="score bad"><div class="n" id="nBad">0</div><div class="t">Câu sai</div></div>
+          <div class="score"><div class="n" id="nLeft">50</div><div class="t">Chưa làm</div></div>
+        </div>
+        <div class="bar" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barBox"><i id="barFill"></i></div>
+        <div class="bar-label"><span id="barText">Đã làm 0/50 câu</span><span id="barPct">0%</span></div>
+      </div>
+
+      <div class="panel">
+        <h2>Ba phần của đề cương</h2>
+        <ul class="sec-list" id="secList"></ul>
+      </div>
+
+      <div class="panel">
+        <details class="qnav" id="qnavDetails">
+          <summary>Danh sách câu hỏi</summary>
+          <div class="qgrid" id="qGrid"></div>
+        </details>
+      </div>
+    </aside>
+
+    <section id="stage" aria-live="polite"></section>
+  </div>
+  <footer>Nội dung theo SGK Lịch sử và Địa lí 7 (Kết nối tri thức), phần Lịch sử Bài 1–8. Hai chỗ đề cương khác SGK — thế kỉ ra đời của chữ Lào và Taj Mahal — được ghi chú ngay trong lời giải thích.</footer>
+</main>
+
+<script>
+"use strict";
+var PASSAGE_CHANLAP = {
+  t: "Tư liệu 1 · Chân Lạp phong thổ ký",
+  q: "“Nước này mỗi năm gieo trồng ba hoặc bốn vụ lúa, vì quanh năm không có tuyết sương, mưa nắng rất điều hòa. Hồ Lớn (Biển Hồ Tonlé Sap) rộng hàng trăm dặm, thủy sản nhiều vô kể. Người dân đắp các hồ chứa nước (Baray) lớn, đến mùa khô thì mở cống dẫn nước vào ruộng. Nhờ vậy mà thóc lúa dư dật, kho tàng đầy ắp.”",
+  c: "— Châu Đạt Quan (Trung Quốc), Chân Lạp phong thổ ký (bản dịch của Lê Hương), NXB Kẻ Sĩ, Sài Gòn, 1973, tr. 45."
+};
+var PASSAGE_MAC = {
+  t: "Tư liệu 2 · Các Mác bàn về phát kiến địa lí",
+  q: "“Việc tìm thấy những vùng có mỏ vàng và mỏ bạc ở châu Mỹ; việc tuyệt diệt những người bản xứ, bắt họ làm nô lệ và chôn vùi họ trong các hầm mỏ; việc bắt đầu đi cướp bóc và chinh phục miền Đông Ấn, biến châu Phi thành khu cấm để săn bắt, buôn bán người da đen — đó là buổi bình minh của thời đại sản xuất tư bản chủ nghĩa.”",
+  c: "— Các Mác, Tư bản, Quyển thứ nhất, Tập III, NXB Sự thật, 1975, tr. 330."
+};
+
+/* sec: dc = 15 câu trắc nghiệm đề cương | tf = đúng-sai tư liệu | tl = 2 câu tự luận
+   a: chỉ số phương án đúng (0=A) hoặc true/false với câu đúng-sai */
+var QUESTIONS = [
+/* ---- Đề cương câu 1 ---- */
+{s:"Đề cương · Trắc nghiệm câu 1",sec:"dc",
+ q:"Hai giai cấp cơ bản được hình thành trong xã hội phong kiến Tây Âu trung đại là",
+ o:["Chủ nô và nô lệ trong xã hội cổ đại","Lãnh chúa phong kiến và nông nô","Tư sản và công nhân làm thuê ở thành thị","Vua chúa và thương nhân buôn bán đường biển"],a:1,
+ e:"Xã hội phong kiến Tây Âu gồm hai giai cấp cơ bản: lãnh chúa phong kiến và nông nô. Chủ nô – nô lệ thuộc xã hội cổ đại, còn tư sản – công nhân xuất hiện muộn hơn nhiều."},
+{s:"Đề cương · Trắc nghiệm câu 1",sec:"dc",
+ q:"Trong xã hội phong kiến Tây Âu, nông nô là những người",
+ o:["Sở hữu các thái ấp và thu tô thuế của lãnh chúa","Chỉ huy quân đội và cai quản toàn bộ lãnh địa","Buôn bán hàng hóa giữa các thành thị Tây Âu","Lao động sản xuất và phụ thuộc vào lãnh chúa"],a:3,
+ e:"Nông nô trực tiếp lao động sản xuất trên đất của lãnh chúa và bị lệ thuộc vào lãnh chúa; người sở hữu thái ấp, thu tô thuế chính là lãnh chúa phong kiến."},
+/* ---- Đề cương câu 2 ---- */
+{s:"Đề cương · Trắc nghiệm câu 2",sec:"dc",
+ q:"Quốc gia nào ở Tây Âu được coi là quê hương khởi đầu của phong trào Văn hóa Phục hưng (thế kỉ XIV – XVII)?",
+ o:["I-ta-li-a (Ý)","Tây Ban Nha","Bồ Đào Nha","Vương quốc Anh"],a:0,
+ e:"Văn hóa Phục hưng khởi đầu ở I-ta-li-a vào thế kỉ XIV, mở đầu là nhà thơ Đan-tê, rồi mới lan sang các nước Tây Âu khác."},
+{s:"Đề cương · Trắc nghiệm câu 2",sec:"dc",
+ q:"Sau khi khởi đầu ở I-ta-li-a, phong trào Văn hóa Phục hưng lan sang các nước Tây Âu vào khoảng thời gian nào?",
+ o:["Thế kỉ XV – XVII","Thế kỉ IX – XI","Thế kỉ XI – XIII","Thế kỉ XVIII – XIX"],a:0,
+ e:"Phục hưng bắt đầu ở I-ta-li-a thế kỉ XIV và lan rộng khắp Tây Âu trong các thế kỉ XV – XVII."},
+/* ---- Đề cương câu 3 ---- */
+{s:"Đề cương · Trắc nghiệm câu 3",sec:"dc",
+ q:"Kinh tế Trung Quốc dưới thời Minh – Thanh có đặc điểm gì nổi bật?",
+ o:["Nông nghiệp suy thoái, thủ công đình đốn, thương nghiệp bị cấm","Chỉ nông nghiệp phát triển, xưởng thủ công và thương cảng đóng cửa","Nông nghiệp, thủ công, thương nghiệp phát triển, có mầm mống tư bản","Kinh tế dựa hẳn vào chăn nuôi, ít trao đổi hàng hóa với bên ngoài"],a:2,
+ e:"Thời Minh – Thanh, kĩ thuật gieo trồng tiến bộ nên sản lượng tăng; thủ công nghiệp có những xưởng lớn, thương cảng phồn thịnh. Mầm mống kinh tế tư bản chủ nghĩa đã xuất hiện nhưng còn nhỏ bé."},
+{s:"Đề cương · Trắc nghiệm câu 3",sec:"dc",
+ q:"Biểu hiện nào sau đây cho thấy mầm mống kinh tế tư bản chủ nghĩa ở Trung Quốc thời Minh – Thanh?",
+ o:["Ruộng đất được chia đều cho mọi nông dân trong cả nước","Nhà nước cấm thương nhân buôn bán với các nước bên ngoài","Thủ công nghiệp chỉ làm trong gia đình, không có xưởng lớn","Xưởng thủ công lớn thuê nhiều nhân công để sản xuất hàng hóa"],a:3,
+ e:"Các xưởng lớn thuê nhiều nhân công — sứ ở Giang Tây, dệt ở Tô Châu, Tùng Giang, đóng thuyền lớn — cùng thương cảng Quảng Châu, Phúc Kiến buôn bán với Đông Nam Á, Ấn Độ, Ba Tư là dấu hiệu của mầm mống tư bản chủ nghĩa, dù còn nhỏ bé."},
+/* ---- Đề cương câu 4 ---- */
+{s:"Đề cương · Trắc nghiệm câu 4",sec:"dc",
+ q:"Nhà Đường đã thực hiện biện pháp nào để tuyển chọn nhân tài cho đất nước?",
+ o:["Chỉ chọn con cháu quý tộc để giao các chức quan quan trọng","Tổ chức nhiều khoa thi để tuyển chọn người đỗ đạt làm quan","Mời thương nhân nước ngoài đến cai quản các địa phương","Bốc thăm trong quân đội để tìm người giữ chức vụ triều đình"],a:1,
+ e:"Nhà Đường tổ chức nhiều khoa thi, ai đỗ đạt thì được tuyển ra làm quan — cách chọn nhân tài bằng học vấn chứ không chỉ dựa vào dòng dõi."},
+{s:"Đề cương · Trắc nghiệm câu 4",sec:"dc",
+ q:"Trong cách tuyển chọn nhân tài của nhà Đường, người đỗ đạt qua khoa thi sẽ được",
+ o:["Cấp thái ấp để trở thành lãnh chúa phong kiến ở địa phương","Phái đi buôn bán trên Con đường tơ lụa của triều đình","Triều đình tuyển ra làm quan, phục vụ cho đất nước","Đưa vào chùa để tu hành và chép lại các bộ kinh Phật"],a:2,
+ e:"Khoa thi của nhà Đường nhằm tuyển người đỗ đạt ra làm quan cho đất nước."},
+/* ---- Đề cương câu 5 ---- */
+{s:"Đề cương · Trắc nghiệm câu 5",sec:"dc",
+ q:"Lãnh thổ Ấn Độ thuộc khu vực nào?",
+ o:["Nam Á, là một bán đảo lớn","Đông Á, là một quần đảo dài","Tây Á, là một cao nguyên rộng","Trung Á, là một đồng bằng kín"],a:0,
+ e:"Ấn Độ nằm ở Nam Á, là một bán đảo lớn vươn ra biển."},
+{s:"Đề cương · Trắc nghiệm câu 5",sec:"dc",
+ q:"Vì là bán đảo rất lớn ở Nam Á, Ấn Độ thường được ví như một",
+ o:["“Nóc nhà của thế giới”","“Vùng đất mặt trời mọc”","“Cái nôi của lúa nước”","“Tiểu lục địa”"],a:3,
+ e:"Diện tích rộng và tách biệt tương đối khiến bán đảo Ấn Độ được ví như một “tiểu lục địa”."},
+/* ---- Đề cương câu 6 ---- */
+{s:"Đề cương · Trắc nghiệm câu 6",sec:"dc",
+ q:"Vương triều Hồi giáo Đê-li ở Ấn Độ do người nào lập nên?",
+ o:["Người Mông Cổ từ thảo nguyên Trung Á kéo xuống","Thương nhân châu Âu đến buôn bán ở ven biển","Quý tộc bản địa theo đạo Hin-đu ở miền nam","Người Hồi giáo gốc Thổ Nhĩ Kỳ từ bên ngoài đến"],a:3,
+ e:"Vương triều Đê-li do người Hồi giáo gốc Thổ Nhĩ Kỳ lập nên, không phải do quý tộc bản địa Ấn Độ."},
+{s:"Đề cương · Trắc nghiệm câu 6",sec:"dc",
+ q:"Vương triều Hồi giáo Đê-li ở Ấn Độ được lập nên vào năm nào?",
+ o:["Năm 1066","Năm 1206","Năm 1345","Năm 1487"],a:1,
+ e:"Người Hồi giáo gốc Thổ Nhĩ Kỳ lập vương triều Đê-li vào năm 1206."},
+/* ---- Đề cương câu 7 ---- */
+{s:"Đề cương · Trắc nghiệm câu 7",sec:"dc",
+ q:"Điểm giống nhau giữa vương triều Hồi giáo Đê-li và đế quốc Mô-gôn là gì?",
+ o:["Đều do quý tộc Hin-đu bản địa lập nên để cai trị Ấn Độ","Đều là vương triều Phật giáo ra đời ở miền nam Ấn Độ","Đều là vương triều Hồi giáo từ bên ngoài cai trị Ấn Độ","Đều do thương nhân châu Âu lập nên ở các thương cảng"],a:2,
+ e:"Cả Đê-li và Mô-gôn đều là vương triều Hồi giáo có nguồn gốc từ bên ngoài, vào cai trị Ấn Độ."},
+{s:"Đề cương · Trắc nghiệm câu 7",sec:"dc",
+ q:"Điểm khác nhau nổi bật giữa vương triều Đê-li và đế quốc Mô-gôn là",
+ o:["Đê-li phân biệt sắc tộc, tôn giáo; Mô-gôn không phân biệt","Mô-gôn phân biệt sắc tộc, tôn giáo; Đê-li không phân biệt","Đê-li theo đạo Hin-đu; Mô-gôn theo Phật giáo tiểu thừa","Mô-gôn đóng đô ở ven biển; Đê-li không có kinh đô cố định"],a:0,
+ e:"Đê-li thi hành chính sách phân biệt sắc tộc, tôn giáo; Mô-gôn không phân biệt nguồn gốc nên đất nước thịnh vượng, nhất là dưới thời vua A-co-ba."},
+/* ---- Đề cương câu 8 ---- */
+{s:"Đề cương · Trắc nghiệm câu 8",sec:"dc",
+ q:"Sau các cuộc phát kiến địa lí, quý tộc và thương nhân Tây Âu giàu lên nhanh chóng, tích lũy được vốn ban đầu nhờ việc",
+ o:["Tiền thuế thu từ nông nô và tiền bán thái ấp cho nhà vua","Buôn bán hàng hóa, cướp bóc thuộc địa, buôn bán nô lệ","Vay mượn từ các vương quốc Đông Nam Á và Trung Quốc","Khai thác mỏ than, mỏ sắt ngay trong lòng châu Âu"],a:1,
+ e:"Vốn ban đầu đến từ buôn bán hàng hóa, cướp bóc thuộc địa và buôn bán nô lệ; vàng bạc từ châu Mỹ cũng ồ ạt chuyển về châu Âu."},
+{s:"Đề cương · Trắc nghiệm câu 8",sec:"dc",
+ q:"Nhà thám hiểm nào đã tới châu Mỹ vào năm 1492, mở ra nguồn vàng bạc lớn chuyển về châu Âu?",
+ o:["B. Đi-a-xơ","V. Ga-ma","Ph. Ma-gien-lăng","Cr. Cô-lôm-bô"],a:3,
+ e:"Nhớ theo thứ tự: Đi-a-xơ 1487 tới mũi Hảo Vọng; Cô-lôm-bô 1492 tới châu Mỹ; Ga-ma 1498 tới Ca-li-cút (Ấn Độ); Ma-gien-lăng 1519 – 1522 đi vòng quanh thế giới."},
+/* ---- Đề cương câu 9 ---- */
+{s:"Đề cương · Trắc nghiệm câu 9",sec:"dc",
+ q:"Từ thế kỉ XIII, các tôn giáo được truyền bá và phổ biến ở Đông Nam Á là",
+ o:["Đạo Bà La Môn và đạo Thiên Chúa","Nho giáo và đạo Thiên Chúa","Phật giáo tiểu thừa và Hồi giáo","Đạo Hin-đu và Nho giáo thời Đường"],a:2,
+ e:"Từ thế kỉ XIII, Phật giáo tiểu thừa và Hồi giáo là hai tôn giáo được truyền bá, phổ biến ở Đông Nam Á."},
+{s:"Đề cương · Trắc nghiệm câu 9",sec:"dc",
+ q:"Việc Phật giáo tiểu thừa và Hồi giáo phổ biến từ thế kỉ XIII cho thấy Đông Nam Á thời kì này",
+ o:["Đóng cửa với bên ngoài, không tiếp nhận văn hóa của nước khác","Chỉ còn một tôn giáo duy nhất ở tất cả các vương quốc","Tiếp nhận, giao lưu tôn giáo và văn hóa từ bên ngoài vào","Xóa bỏ hoàn toàn mọi tín ngưỡng, phong tục của cư dân bản địa"],a:2,
+ e:"Hai tôn giáo từ bên ngoài cùng phổ biến chứng tỏ khu vực giao lưu, tiếp nhận văn hóa mạnh mẽ, chứ không đóng cửa hay chỉ còn một tôn giáo duy nhất."},
+/* ---- Đề cương câu 10 ---- */
+{s:"Đề cương · Trắc nghiệm câu 10",sec:"dc",
+ q:"Ý nào sau đây KHÔNG phản ánh đúng tình hình chính trị của các quốc gia Đông Nam Á từ nửa sau thế kỉ X đến nửa đầu thế kỉ XVI?",
+ o:["Các nước thống nhất thành một đế quốc duy nhất trong khu vực","Hình thành những vương quốc mới hoặc lớn hơn sau xâm lược Mông – Nguyên","Bộ máy nhà nước được củng cố, hệ thống luật pháp hoàn thiện hơn","Các vương quốc tiếp tục phát triển trong nhiều thế kỉ liền"],a:0,
+ e:"Đông Nam Á chưa bao giờ thống nhất thành một đế quốc duy nhất. Ba ý còn lại đều đúng: vương quốc phát triển, sau xâm lược Mông – Nguyên hình thành vương quốc mới/lớn hơn, bộ máy nhà nước và luật pháp được củng cố. Gặp câu “không đúng”, cứ tìm ý trái với những ý đúng này."},
+{s:"Đề cương · Trắc nghiệm câu 10",sec:"dc",
+ q:"Sau cuộc xâm lược của quân Mông – Nguyên, ở Đông Nam Á hình thành những vương quốc mới hoặc lớn hơn như",
+ o:["Đê-li, Mô-gôn, Gúp-ta và vương triều nhà Đường","Thái Lan, Lan Xang, Mô-giô-pa-hit và Ma-lắc-ca","I-ta-li-a, Tây Ban Nha, Bồ Đào Nha và nước Pháp","Ăng-co, Chăm-pa, Pa-gan và vương quốc Chân Lạp cổ"],a:1,
+ e:"Thái Lan, Lan Xang, Mô-giô-pa-hit và Ma-lắc-ca là các vương quốc mới hoặc lớn hơn hình thành sau xâm lược Mông – Nguyên."},
+/* ---- Đề cương câu 11 ---- */
+{s:"Đề cương · Trắc nghiệm câu 11",sec:"dc",
+ q:"Hoạt động kinh tế chủ yếu của các quốc gia phong kiến Đông Nam Á từ thế kỉ X đến thế kỉ XVI là",
+ o:["Chăn nuôi gia súc lớn trên các thảo nguyên rộng ở nội địa","Khai thác mỏ vàng, mỏ bạc để xuất khẩu sang châu Âu","Thủ công nghiệp trong các xưởng lớn thuê nhiều nhân công","Nông nghiệp lúa nước kết hợp giao lưu buôn bán đường biển"],a:3,
+ e:"Kinh tế khu vực dựa vào nông nghiệp lúa nước, kết hợp giao lưu buôn bán bằng đường biển với bên ngoài."},
+{s:"Đề cương · Trắc nghiệm câu 11",sec:"dc",
+ q:"Một vương quốc Đông Nam Á trồng nhiều lúa nước, đồng thời có thuyền buôn trao đổi hàng hóa với nước ngoài. Hình ảnh đó phản ánh",
+ o:["Hoạt động kinh tế chủ yếu của khu vực thời kì này","Nền kinh tế đóng cửa, tự cung tự cấp hoàn toàn","Kinh tế chỉ dựa vào cướp bóc thuộc địa ở châu Mỹ","Sự suy thoái của nông nghiệp và thương nghiệp biển"],a:0,
+ e:"Lúa nước cộng với buôn bán đường biển chính là hai hoạt động kinh tế chủ yếu của các quốc gia phong kiến Đông Nam Á thế kỉ X – XVI."},
+/* ---- Đề cương câu 12 ---- */
+{s:"Đề cương · Trắc nghiệm câu 12",sec:"dc",
+ q:"Công trình kiến trúc tiêu biểu của vương quốc Cam-pu-chia thời phong kiến là",
+ o:["Tháp Chăm và chùa hang A-gian-ta","Pa-gan và chùa Vàng ở Mi-an-ma","Ăng-co Vát và Ăng-co Thom","Đền Kha-giu-ra-hô và tháp Chăm"],a:2,
+ e:"Ăng-co Vát và Ăng-co Thom là kiến trúc tiêu biểu của Cam-pu-chia thời phong kiến. A-gian-ta, Kha-giu-ra-hô ở Ấn Độ; Pa-gan, chùa Vàng ở Mi-an-ma."},
+{s:"Đề cương · Trắc nghiệm câu 12",sec:"dc",
+ q:"Quần thể Ăng-co Vát và Ăng-co Thom thuộc vương quốc nào?",
+ o:["Lan Xang của người Lào","Cam-pu-chia thời Ăng-co","Ma-lắc-ca ở bán đảo Mã Lai","Mô-giô-pa-hit ở đảo Gia-va"],a:1,
+ e:"Ăng-co là kinh đô và là dấu ấn kiến trúc lớn nhất của vương quốc Cam-pu-chia thời phong kiến."},
+/* ---- Đề cương câu 13 ---- */
+{s:"Đề cương · Trắc nghiệm câu 13",sec:"dc",
+ q:"Chữ Lào ra đời với các nét chữ cong, cùng dạng với chữ viết của",
+ o:["Chữ Hán của Trung Quốc và chữ Nôm","Chữ của Cam-pu-chia và Mi-an-ma","Chữ Phạn và chữ Hin-đi của Ấn Độ","Chữ Ả Rập và chữ Ba Tư ở Tây Á"],a:1,
+ e:"SGK nêu rõ chữ Lào nét cong, cùng dạng với chữ viết của Cam-pu-chia và Mi-an-ma."},
+{s:"Đề cương · Trắc nghiệm câu 13",sec:"dc",
+ q:"Theo sách giáo khoa, chữ Lào ra đời vào khoảng thời gian nào?",
+ o:["Thế kỉ XI","Thế kỉ XII","Thế kỉ XIII","Thế kỉ XIV"],a:3,
+ e:"SGK ghi chữ Lào ra đời khoảng thế kỉ XIV. Đề cương in “thế kỉ XIII” trong câu hỏi — khi thi, phần cần nhớ chắc là chữ Lào nét cong, cùng dạng với chữ Cam-pu-chia và Mi-an-ma."},
+/* ---- Đề cương câu 14 ---- */
+{s:"Đề cương · Trắc nghiệm câu 14",sec:"dc",
+ q:"Người sáng lập vương triều Gúp-ta là ai?",
+ o:["San-đra Gúp-ta I","Vua A-co-ba","Ka-li-đa-sa","Châu Đạt Quan"],a:0,
+ e:"San-đra Gúp-ta I sáng lập vương triều Gúp-ta. A-co-ba là vua Mô-gôn, Ka-li-đa-sa là nhà thơ – nhà viết kịch."},
+{s:"Đề cương · Trắc nghiệm câu 14",sec:"dc",
+ q:"San-đra Gúp-ta I được nhớ tới trong lịch sử Ấn Độ vì ông",
+ o:["Viết vở kịch Sa-kun-to-la nổi tiếng của văn học Ấn Độ","Lập vương triều Hồi giáo Đê-li vào năm 1206 ở Ấn Độ","Sáng lập vương triều Gúp-ta trong lịch sử Ấn Độ","Dẫn đầu chuyến đi vòng quanh thế giới bằng đường biển"],a:2,
+ e:"Tên vương triều gắn ngay với người sáng lập: Gúp-ta — San-đra Gúp-ta I."},
+/* ---- Đề cương câu 15 ---- */
+{s:"Đề cương · Trắc nghiệm câu 15",sec:"dc",
+ q:"Con đường thương mại nổi tiếng nối từ Trung Quốc, qua Tây Á tới châu Âu thời cổ trung đại, được gọi là gì?",
+ o:["Con đường hương liệu trên biển","Con đường muối ở châu Phi","Con đường hổ phách ở châu Âu","Con đường tơ lụa"],a:3,
+ e:"Hàng hóa tiêu biểu đi từ Trung Quốc sang phương Tây là tơ lụa, nên tuyến đường này mang tên Con đường tơ lụa."},
+{s:"Đề cương · Trắc nghiệm câu 15",sec:"dc",
+ q:"Con đường tơ lụa là tuyến thương mại nối liền",
+ o:["Ấn Độ, qua Đông Nam Á tới các đảo ở Thái Bình Dương","Trung Quốc, qua Tây Á tới châu Âu thời cổ trung đại","Châu Âu, qua Đại Tây Dương tới các thuộc địa châu Mỹ","Mi-an-ma, qua Lan Xang tới vương quốc Cam-pu-chia"],a:1,
+ e:"Con đường tơ lụa chạy từ Trung Quốc, qua Tây Á, tới châu Âu — trục giao thương đông – tây của thời cổ trung đại."},
+
+/* ---- Đúng – sai: tư liệu Chân Lạp phong thổ ký ---- */
+{s:"Đề cương · Đúng – sai, tư liệu 1, ý a",sec:"tf",p:PASSAGE_CHANLAP,tf:true,
+ q:"Nhận định a) Nền nông nghiệp thời Ăng-co đạt trình độ thâm canh cao nhờ điều kiện tự nhiên thuận lợi và hệ thống thủy lợi hoàn chỉnh.",
+ a:true,
+ e:"Đúng. Tư liệu nói mỗi năm trồng ba, bốn vụ lúa vì mưa nắng điều hòa, lại có hồ chứa nước Baray dẫn nước mùa khô nên “thóc lúa dư dật, kho tàng đầy ắp”."},
+{s:"Đề cương · Đúng – sai, tư liệu 1, ý b",sec:"tf",p:PASSAGE_CHANLAP,tf:true,
+ q:"Nhận định b) Hệ thống hồ chứa nước (Baray) đóng vai trò điều tiết nguồn nước, đảm bảo sản xuất nông nghiệp trong mùa khô.",
+ a:true,
+ e:"Đúng. Người dân đắp hồ Baray lớn để trữ nước, đến mùa khô mở cống dẫn vào ruộng — đúng vai trò điều tiết nước cho sản xuất."},
+{s:"Đề cương · Đúng – sai, tư liệu 1, ý c",sec:"tf",p:PASSAGE_CHANLAP,tf:true,
+ q:"Nhận định c) Biển Hồ Tonlé Sap chỉ có giá trị giao thông thủy mà không đóng góp vai trò gì cho nguồn lương thực thực phẩm.",
+ a:false,
+ e:"Sai. Tư liệu viết Biển Hồ “thủy sản nhiều vô kể”, tức là nguồn thực phẩm quan trọng, không chỉ có giá trị giao thông. Chữ “chỉ” và “không… gì” là dấu hiệu nhận định sai."},
+{s:"Đề cương · Đúng – sai, tư liệu 1, ý d",sec:"tf",p:PASSAGE_CHANLAP,tf:true,
+ q:"Nhận định d) Chân Lạp phong thổ ký là nguồn tư liệu chữ viết trực tiếp của người Khmer ghi chép về lịch sử dân tộc mình.",
+ a:false,
+ e:"Sai. Tác giả Châu Đạt Quan là người Trung Quốc sang Chân Lạp rồi ghi chép lại, không phải người Khmer viết về dân tộc mình."},
+/* ---- Đúng – sai: tư liệu Các Mác ---- */
+{s:"Đề cương · Đúng – sai, tư liệu 2, ý a",sec:"tf",p:PASSAGE_MAC,tf:true,
+ q:"Nhận định a) Tư liệu trên đề cập đến nguyên nhân dẫn tới các cuộc phát kiến địa lí.",
+ a:false,
+ e:"Sai. Tư liệu kể những việc xảy ra sau phát kiến — tìm thấy mỏ vàng bạc, cướp bóc, buôn bán nô lệ — tức là hệ quả, không phải nguyên nhân khiến người châu Âu ra khơi."},
+{s:"Đề cương · Đúng – sai, tư liệu 2, ý b",sec:"tf",p:PASSAGE_MAC,tf:true,
+ q:"Nhận định b) Thông tin “Việc tìm thấy những vùng có mỏ vàng và mỏ bạc ở châu Mỹ” trong tư liệu phản ánh tác động từ cuộc phát kiến địa lí của B. Đi-a-xơ.",
+ a:false,
+ e:"Sai. Đi-a-xơ năm 1487 tới mũi Hảo Vọng ở châu Phi; châu Mỹ gắn với Cô-lôm-bô năm 1492."},
+{s:"Đề cương · Đúng – sai, tư liệu 2, ý c",sec:"tf",p:PASSAGE_MAC,tf:true,
+ q:"Nhận định c) Các cuộc phát kiến địa lí đã dẫn đến nạn buôn bán nô lệ và làm nảy sinh quá trình cướp bóc thuộc địa.",
+ a:true,
+ e:"Đúng. Chính tư liệu nêu việc bắt người bản xứ làm nô lệ, cướp bóc miền Đông Ấn, săn bắt và buôn bán người da đen ở châu Phi."},
+{s:"Đề cương · Đúng – sai, tư liệu 2, ý d",sec:"tf",p:PASSAGE_MAC,tf:true,
+ q:"Nhận định d) Bên cạnh những tác động tiêu cực, các cuộc phát kiến địa lí cũng đem lại những tác động tích cực đối với tiến trình lịch sử nhân loại.",
+ a:true,
+ e:"Đúng. Phát kiến địa lí mở ra các tuyến đường biển mới, thúc đẩy giao lưu buôn bán giữa các châu lục và tạo vốn ban đầu cho chủ nghĩa tư bản — bên cạnh mặt tiêu cực mà tư liệu phê phán."},
+
+/* ---- Tự luận 1: văn hóa Ấn Độ ---- */
+{s:"Đề cương · Tự luận câu 1 (tôn giáo)",sec:"tl",
+ q:"Thời vương triều Gúp-ta, đạo Bà La Môn ở Ấn Độ phát triển thành tôn giáo nào?",
+ o:["Đạo Hin-đu","Phật giáo tiểu thừa","Đạo Hồi","Nho giáo"],a:0,
+ e:"Đạo Bà La Môn phát triển thành đạo Hin-đu thời Gúp-ta. Cùng thời kì này, Phật giáo phân hóa thành hai phái."},
+{s:"Đề cương · Tự luận câu 1 (tôn giáo)",sec:"tl",
+ q:"Đạo Hồi du nhập và có vị trí rõ nét ở Ấn Độ từ thời kì nào?",
+ o:["Thời vương triều Gúp-ta mới thành lập","Khi Con đường tơ lụa vừa được mở ra","Từ thời vương triều Hồi giáo Đê-li","Sau khi Ăng-co Vát được xây dựng xong"],a:2,
+ e:"Đê-li là vương triều Hồi giáo đầu tiên cai trị Ấn Độ (1206) nên đạo Hồi du nhập rõ nét từ thời này. Khi viết tự luận, nhớ kể đủ: Hin-đu, Phật giáo và đạo Hồi."},
+{s:"Đề cương · Tự luận câu 1 (chữ viết)",sec:"tl",
+ q:"Chữ Phạn hoàn chỉnh của Ấn Độ là nguồn gốc của",
+ o:["Chữ Hán thông dụng ở Trung Quốc","Chữ Ả Rập thông dụng ở Tây Á","Chữ La-tinh thông dụng ở Tây Âu","Chữ Hin-đi thông dụng ở Ấn Độ"],a:3,
+ e:"Chữ Phạn là chữ viết phổ biến, hoàn chỉnh của Ấn Độ và là nguồn gốc của chữ Hin-đi thông dụng hiện nay."},
+{s:"Đề cương · Tự luận câu 1 (văn học)",sec:"tl",
+ q:"Ka-li-đa-sa — “ngôi sao” của sân khấu và văn học Ấn Độ — là tác giả của vở kịch nổi tiếng nào?",
+ o:["Sa-kun-to-la","Chân Lạp phong thổ ký","Thần khúc","Tư bản"],a:0,
+ e:"Văn học Ấn Độ phong phú, đa dạng với sử thi, kịch thơ…; Ka-li-đa-sa nổi tiếng với nhiều vở kịch, tiêu biểu là Sa-kun-to-la."},
+{s:"Đề cương · Tự luận câu 1 (kiến trúc)",sec:"tl",
+ q:"Kiến trúc, điêu khắc Ấn Độ thời phong kiến chịu ảnh hưởng sâu sắc của",
+ o:["Chỉ chịu ảnh hưởng của Nho giáo từ Trung Quốc truyền sang","Chịu ảnh hưởng của Phật giáo, Hin-đu giáo và Hồi giáo","Không liên quan gì tới tôn giáo, chỉ để phòng thủ quân sự","Sao chép nguyên vẹn lâu đài của lãnh chúa ở Tây Âu"],a:1,
+ e:"Nhiều đền thờ, chùa mang đậm phong cách tôn giáo — Phật giáo, Hin-đu giáo và Hồi giáo đều để lại dấu ấn trong kiến trúc Ấn Độ."},
+{s:"Đề cương · Tự luận câu 1 (kiến trúc)",sec:"tl",
+ q:"Công trình nào sau đây là thành tựu kiến trúc của Ấn Độ thời phong kiến?",
+ o:["Ăng-co Vát và Ăng-co Thom ở Cam-pu-chia","Pa-gan và chùa Vàng ở Mi-an-ma","Đền Kha-giu-ra-hô, chùa hang A-gian-ta","Tháp Chăm và các tháp ở Lan Xang"],a:2,
+ e:"Đền Kha-giu-ra-hô và chùa hang A-gian-ta ở Ấn Độ; Ăng-co, Pa-gan, tháp Chăm là công trình Đông Nam Á chịu ảnh hưởng Ấn Độ. Lưu ý: SGK Bài 5 không nhắc Taj Mahal, dù dàn ý đề cương có nêu ở phần kiến trúc Islam."},
+/* ---- Tự luận 2: ảnh hưởng tới Đông Nam Á ---- */
+{s:"Đề cương · Tự luận câu 2 (tôn giáo)",sec:"tl",
+ q:"Phật giáo tiểu thừa từ Ấn Độ truyền vào Đông Nam Á và trở thành quốc giáo của vương quốc nào?",
+ o:["Lan Xang","Ma-lắc-ca","Mô-giô-pa-hit","Vương triều Đê-li"],a:0,
+ e:"Phật giáo du nhập Đông Nam Á khá sớm, thấm vào từng nước bằng con đường và mức độ khác nhau; ở Lan Xang, Phật giáo tiểu thừa trở thành quốc giáo."},
+{s:"Đề cương · Tự luận câu 2 (chữ viết)",sec:"tl",
+ q:"Chữ Thái được sáng tạo trên cơ sở chữ viết nào?",
+ o:["Chữ Hán của Trung Quốc","Chữ Ả Rập của Tây Á","Chữ La-tinh của Tây Âu","Chữ Phạn của Ấn Độ"],a:3,
+ e:"Chữ Thái dựa trên chữ Phạn (Sanskrit) của Ấn Độ — bằng chứng rõ nhất về ảnh hưởng chữ viết."},
+{s:"Đề cương · Tự luận câu 2 (chữ viết)",sec:"tl",
+ q:"Ảnh hưởng của văn hóa Ấn Độ về chữ viết thể hiện rõ khi nhiều nước Đông Nam Á",
+ o:["Bỏ hẳn chữ viết, chỉ truyền miệng trong dân gian","Sáng tạo chữ viết riêng trên cơ sở chữ Phạn","Dùng nguyên chữ Hán cho mọi văn bản triều đình","Chuyển sang chữ La-tinh ngay từ thế kỉ X"],a:1,
+ e:"Từ chữ Phạn, các nước Đông Nam Á sáng tạo chữ riêng cho mình; chữ Lào nét cong, cùng dạng với chữ Cam-pu-chia và Mi-an-ma, cũng nằm trong dòng ảnh hưởng đó."},
+{s:"Đề cương · Tự luận câu 2 (kiến trúc)",sec:"tl",
+ q:"Dấu ấn Ấn Độ trong kiến trúc Đông Nam Á thể hiện rõ nhất ở",
+ o:["Hoa văn lâu đài và hiệp sĩ của Tây Âu trung đại","Chữ viết và tranh thủy mặc của Trung Quốc thời Đường","Mô típ điêu khắc, phù điêu thần thoại Ấn Độ","Hình thuyền buồm của các nhà phát kiến châu Âu"],a:2,
+ e:"Các mô típ điêu khắc, trang trí, mảng phù điêu kể thần thoại Ấn Độ xuất hiện dày đặc trên đền tháp Đông Nam Á."},
+{s:"Đề cương · Tự luận câu 2 (kiến trúc)",sec:"tl",
+ q:"Nhóm công trình nào ở Đông Nam Á chịu ảnh hưởng kiến trúc Ấn Độ?",
+ o:["Ăng-co Vát, tháp Chăm, Pa-gan và chùa Vàng","Đền Kha-giu-ra-hô và chùa hang A-gian-ta","Lâu đài lãnh chúa và nhà thờ ở Tây Âu","Kinh đô nhà Đường và các thương cảng Trung Quốc"],a:0,
+ e:"Ăng-co Vát (Cam-pu-chia), tháp Chăm, Pa-gan và chùa Vàng (Mi-an-ma) đều mang dấu ấn kiến trúc Ấn Độ; Kha-giu-ra-hô và A-gian-ta nằm ngay ở Ấn Độ."},
+{s:"Đề cương · Tự luận câu 2 (nhận xét)",sec:"tl",
+ q:"Nhận xét nào đúng về ảnh hưởng của văn hóa Ấn Độ tới Đông Nam Á thời phong kiến?",
+ o:["Các nước sao chép nguyên vẹn, không có sáng tạo riêng nào","Các nước tiếp nhận rồi sáng tạo cho phù hợp với mình","Ảnh hưởng chỉ có ở kinh tế, không có ở tôn giáo, chữ viết","Ảnh hưởng chấm dứt ngay sau thế kỉ X, không để lại dấu vết"],a:1,
+ e:"Thành tựu văn hóa Ấn Độ được truyền bá rộng rãi, đặc biệt tới Đông Nam Á, nhưng mỗi nước tiếp nhận rồi sáng tạo thành chữ viết, kiến trúc, tín ngưỡng của riêng mình. Đây là ý nhận xét nên chốt ở cuối bài tự luận."}
+];
+
+var SECTIONS = [
+  {k:"dc", name:"I. Trắc nghiệm", note:"15 câu đề cương, mỗi câu luyện 2 lần"},
+  {k:"tf", name:"II. Đúng – sai tư liệu", note:"Chân Lạp phong thổ ký · Các Mác"},
+  {k:"tl", name:"III. Tự luận", note:"Văn hóa Ấn Độ và ảnh hưởng tới Đông Nam Á"}
+];
+var LETTERS = ["A","B","C","D"];
+
+var deck = QUESTIONS.map(function(_,i){return i;});
+var answers = {};           // chỉ số câu gốc -> lựa chọn của học sinh
+var pos = 0;
+var round = "full";         // full | wrong
+var showingResult = false;
+
+var stage = document.getElementById("stage");
+
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function isAnswered(i){return Object.prototype.hasOwnProperty.call(answers,i);}
+function isRight(i){return isAnswered(i) && answers[i] === QUESTIONS[i].a;}
+function doneCount(){return deck.filter(isAnswered).length;}
+function wrongList(){return deck.filter(function(i){return isAnswered(i) && !isRight(i);});}
+function answerText(i,v){
+  var q = QUESTIONS[i];
+  if(q.tf) return v ? "Đúng" : "Sai";
+  return LETTERS[v] + ". " + q.o[v];
+}
+
+function renderSide(){
+  var done = doneCount(), ok = deck.filter(isRight).length, bad = wrongList().length;
+  document.getElementById("roundLabel").textContent =
+    round === "wrong" ? "Làm lại các câu sai" : "Lượt làm bài";
+  document.getElementById("nOk").textContent = ok;
+  document.getElementById("nBad").textContent = bad;
+  document.getElementById("nLeft").textContent = deck.length - done;
+  var pct = deck.length ? Math.round(done/deck.length*100) : 0;
+  document.getElementById("barFill").style.width = pct + "%";
+  document.getElementById("barBox").setAttribute("aria-valuenow", pct);
+  document.getElementById("barText").textContent = "Đã làm " + done + "/" + deck.length + " câu";
+  document.getElementById("barPct").textContent = pct + "%";
+
+  document.getElementById("secList").innerHTML = SECTIONS.filter(function(s){
+    return deck.some(function(i){return QUESTIONS[i].sec === s.k;});
+  }).map(function(s){
+    var inDeck = deck.filter(function(i){return QUESTIONS[i].sec === s.k;});
+    var d = inDeck.filter(isAnswered).length;
+    return "<li><span class='name'>" + esc(s.name) + "<small>" + esc(s.note) + "</small></span>" +
+           "<span class='cnt'>" + d + "/" + inDeck.length + "</span></li>";
+  }).join("");
+
+  document.getElementById("qGrid").innerHTML = deck.map(function(i,p){
+    var cls = [];
+    if(p === pos && !showingResult) cls.push("cur");
+    if(isAnswered(i)) cls.push(isRight(i) ? "ok" : "bad");
+    return "<button type='button' class='" + cls.join(" ") + "' data-go='" + p +
+      "' aria-label='Tới câu " + (i+1) + "'>" + (i+1) + "</button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function(b){
+    b.addEventListener("click", function(){
+      pos = +b.getAttribute("data-go"); showingResult = false; render(); scrollStage();
+    });
+  });
+}
+
+function scrollStage(){
+  if(window.innerWidth <= 860) stage.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function renderQuestion(){
+  var i = deck[pos], q = QUESTIONS[i], answered = isAnswered(i), sel = answers[i];
+  var html = "<div class='qcard'>";
+  html += "<div class='qtop'><span class='qnum'>Câu " + (i+1) + "</span>" +
+          "<span class='src'>" + esc(q.s) + "</span>" +
+          "<span class='qcount'>" + (pos+1) + " / " + deck.length + "</span></div>";
+  if(q.p){
+    html += "<div class='passage'><p class='pt'>" + esc(q.p.t) + "</p><blockquote>" +
+            esc(q.p.q) + "</blockquote><p class='cite'>" + esc(q.p.c) + "</p></div>";
+  }
+  html += "<p class='qtext'>" + esc(q.q) + "</p>";
+
+  if(q.tf){
+    html += "<div class='tf-row'>";
+    [true,false].forEach(function(v){
+      var cls = "tf-btn";
+      if(answered){
+        if(v === q.a) cls += " correct";
+        else if(v === sel) cls += " wrong";
+        else cls += " dim";
+      }
+      html += "<button type='button' class='" + cls + "' data-tf='" + (v?1:0) + "'" +
+        (answered ? " disabled" : "") + "><span class='ic'>" + (v ? "✓" : "✕") + "</span>" +
+        (v ? "Đúng" : "Sai") + "</button>";
+    });
+    html += "</div>";
+  } else {
+    html += "<div class='opts'>";
+    q.o.forEach(function(text, idx){
+      var cls = "opt", mark = "";
+      if(answered){
+        if(idx === q.a){ cls += " correct"; mark = "✓"; }
+        else if(idx === sel){ cls += " wrong"; mark = "✕"; }
+        else cls += " dim";
+      }
+      html += "<button type='button' class='" + cls + "' data-opt='" + idx + "'" +
+        (answered ? " disabled" : "") + "><span class='letter'>" + LETTERS[idx] + "</span>" +
+        "<span>" + esc(text) + "</span>" +
+        (mark ? "<span class='mark'>" + mark + "</span>" : "") + "</button>";
+    });
+    html += "</div>";
+  }
+
+  if(answered){
+    var right = isRight(i);
+    html += "<div class='feedback show " + (right ? "ok" : "bad") + "'>" +
+      "<p class='fh'>" + (right ? "✓ Chính xác!" :
+        "✕ Chưa đúng — đáp án đúng là " + esc(answerText(i, q.a))) + "</p>" +
+      "<p>" + esc(q.e) + "</p></div>";
+  }
+
+  var allDone = doneCount() === deck.length;
+  html += "<div class='nav'>";
+  html += "<button type='button' class='btn' id='prevBtn'" + (pos===0?" disabled":"") + ">← Câu trước</button>";
+  if(allDone){
+    html += "<button type='button' class='btn gold' id='resultBtn'>Xem kết quả →</button>";
+  } else if(pos < deck.length - 1){
+    html += "<button type='button' class='btn primary' id='nextBtn'>Câu tiếp theo →</button>";
+  } else {
+    html += "<button type='button' class='btn primary' id='nextUnBtn'>Tới câu chưa làm →</button>";
+  }
+  html += "</div>";
+  if(!answered){
+    html += "<p class='hint'>" + (q.tf ?
+      "Đọc kĩ đoạn tư liệu rồi bấm Đúng hoặc Sai. Chú ý những chữ tuyệt đối như “chỉ”, “không… gì”." :
+      "Bấm vào phương án em chọn để xem ngay đáp án và lời giải thích.") + "</p>";
+  } else if(!allDone && deck.length - doneCount() > 0 && pos === deck.length - 1){
+    html += "<p class='hint'>Còn " + (deck.length - doneCount()) + " câu chưa làm ở phía trên.</p>";
+  }
+  html += "</div>";
+  stage.innerHTML = html;
+
+  Array.prototype.forEach.call(stage.querySelectorAll("[data-opt]"), function(b){
+    b.addEventListener("click", function(){ choose(+b.getAttribute("data-opt")); });
+  });
+  Array.prototype.forEach.call(stage.querySelectorAll("[data-tf]"), function(b){
+    b.addEventListener("click", function(){ choose(b.getAttribute("data-tf") === "1"); });
+  });
+  var prev = document.getElementById("prevBtn");
+  if(prev) prev.addEventListener("click", function(){ if(pos>0){pos--; render(); scrollStage();} });
+  var next = document.getElementById("nextBtn");
+  if(next) next.addEventListener("click", function(){ pos++; render(); scrollStage(); });
+  var nu = document.getElementById("nextUnBtn");
+  if(nu) nu.addEventListener("click", function(){
+    var p = deck.findIndex(function(x){return !isAnswered(x);});
+    if(p >= 0){ pos = p; render(); scrollStage(); }
+  });
+  var rb = document.getElementById("resultBtn");
+  if(rb) rb.addEventListener("click", function(){ showingResult = true; render(); scrollStage(); });
+}
+
+function choose(v){
+  var i = deck[pos];
+  if(isAnswered(i)) return;
+  answers[i] = v;
+  render();
+}
+
+function renderResult(){
+  var ok = deck.filter(isRight).length, wrong = wrongList();
+  var pct = deck.length ? Math.round(ok/deck.length*100) : 0;
+  var msg;
+  if(wrong.length === 0) msg = round === "wrong"
+    ? "Em đã sửa đúng toàn bộ các câu sai. Giờ thử làm lại cả 50 câu một lượt để chắc tay trước khi thi nhé."
+    : "Em nắm chắc cả 15 câu trắc nghiệm, hai đoạn tư liệu và hai câu tự luận. Trước ngày thi, làm lại một lượt nữa là yên tâm.";
+  else if(pct >= 80) msg = "Rất tốt, chỉ còn vài chỗ cần chốt lại. Bấm “Làm lại các câu sai” để luyện đúng những câu đó thêm một lượt.";
+  else if(pct >= 60) msg = "Em đã nhớ phần lớn trọng tâm. Đọc kĩ lời giải thích của các câu sai bên dưới rồi làm lại riêng những câu ấy.";
+  else msg = "Chưa sao cả — đây là lượt luyện đầu. Đọc lời giải thích từng câu sai, làm lại các câu sai, rồi quay lại cả 50 câu.";
+
+  var html = "<div class='result'><div class='big'>" +
+    "<div class='ring' style='--p:" + pct + "'><div class='in'><div>" +
+    "<div class='pct'>" + pct + "%</div><div class='of'>" + ok + "/" + deck.length + " câu</div></div></div></div>" +
+    "<div><h2>" + (round === "wrong" ? "Kết quả làm lại câu sai" : "Kết quả lượt luyện này") + "</h2>" +
+    "<p class='msg'>Đúng " + ok + " câu, sai " + wrong.length + " câu. " + esc(msg) + "</p></div></div>";
+
+  html += "<div class='acts'>";
+  if(wrong.length) html += "<button type='button' class='btn gold' id='retryWrong' style='margin-left:0'>Làm lại " + wrong.length + " câu sai</button>";
+  html += "<button type='button' class='btn primary' id='redoAll' style='margin-left:0'>Làm lại cả 50 câu</button>" +
+          "<button type='button' class='btn' id='reviewBtn'>Xem lại từng câu</button></div>";
+
+  if(wrong.length === 0){
+    html += "<div class='perfect'>✓ Không có câu nào sai trong lượt này.</div>";
+  } else {
+    html += "<div class='wrong-list'><h3>Các câu em làm sai (" + wrong.length + ")</h3>";
+    wrong.forEach(function(i){
+      var q = QUESTIONS[i];
+      html += "<div class='witem'><span class='tag'>Câu " + (i+1) + " · " + esc(q.s) + "</span>" +
+        "<p class='wq'>" + esc(q.q) + "</p>" +
+        "<p class='you'>Em chọn: " + esc(answerText(i, answers[i])) + "</p>" +
+        "<p class='ans'>Đáp án đúng: " + esc(answerText(i, q.a)) + "</p>" +
+        "<p class='ex'>" + esc(q.e) + "</p></div>";
+    });
+    html += "</div>";
+  }
+  html += "</div>";
+  stage.innerHTML = html;
+
+  var rw = document.getElementById("retryWrong");
+  if(rw) rw.addEventListener("click", function(){
+    deck = wrong.slice(); answers = {}; pos = 0; round = "wrong"; showingResult = false;
+    render(); scrollStage();
+  });
+  document.getElementById("redoAll").addEventListener("click", function(){
+    deck = QUESTIONS.map(function(_,i){return i;}); answers = {}; pos = 0;
+    round = "full"; showingResult = false; render(); scrollStage();
+  });
+  document.getElementById("reviewBtn").addEventListener("click", function(){
+    pos = 0; showingResult = false; render(); scrollStage();
+  });
+}
+
+function render(){
+  if(showingResult) renderResult(); else renderQuestion();
+  renderSide();
+}
+if(window.innerWidth > 860) document.getElementById("qnavDetails").open = true;
+render();
+</script>
+</body>
+</html>
